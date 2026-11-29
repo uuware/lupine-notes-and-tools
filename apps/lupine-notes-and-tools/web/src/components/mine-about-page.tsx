@@ -71,7 +71,17 @@ Using this template alongside AI, you can rapidly build and deploy cross-platfor
 
         <div class='about-content'>{textContent}</div>
 
-        <a class='about-link' href='https://github.com/uuware/lupine.js' target='_blank'>
+        <a
+          class='about-link'
+          href='https://github.com/uuware/lupine.js'
+          target='_blank'
+          rel='noopener noreferrer'
+          data-bypass
+          onClick={(e: Event) => {
+            e.preventDefault();
+            window.open('https://github.com/uuware/lupine.js', '_blank');
+          }}
+        >
           Learn More
         </a>
       </div>

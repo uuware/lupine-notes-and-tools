@@ -9,6 +9,13 @@ const getSiteTitle = async () => 'My Note App';
 const getSiteFooter = async () => '© 2026 My Note App';
 
 export const AppResponsiveFrame = async (placeholderClassname: string, vnode: VNode<any>) => {
+  if (typeof window !== 'undefined' && !(window as any).__memo_route_cleanup_bound) {
+    (window as any).__memo_route_cleanup_bound = true;
+    window.addEventListener('popstate', () => {
+      document.querySelectorAll('.slider-helper-box, .slider-helper-root').forEach((el) => el.remove());
+    });
+  }
+
   // special login for github pages
   let subDir = '';
   if (typeof window !== 'undefined' && window.location.hostname === 'uuware.github.io') {

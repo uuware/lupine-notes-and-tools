@@ -6,6 +6,7 @@ import {
   VNode,
   MobileSideMenuHelper,
   updateTheme,
+  initializePage,
 } from 'lupine.components';
 import { NotificationColor, NotificationMessage, SliderFrameHookProps } from 'lupine.components';
 import { IconMenuItemProps } from 'lupine.components';
@@ -68,6 +69,11 @@ const sideMenuContentCss: CssProps = {
     '&:hover': {
       backgroundColor: 'var(--activatable-bg-color-hover, rgba(0,0,0,0.04))',
     },
+    '&.active': {
+      backgroundColor: 'var(--secondary-bg-color)',
+      color: 'var(--primary-accent-color)',
+      fontWeight: '600',
+    },
   },
   '.msm-footer': {
     borderTop: '1px solid var(--primary-border-color)',
@@ -121,6 +127,15 @@ export const SideMenuContent = ({
     }
   };
 
+  const isItemActive = (url?: string) => {
+    if (!url || typeof window === 'undefined') return false;
+    const currentPath = window.location.pathname;
+    if (url === '/' || url.endsWith('/')) {
+      return currentPath === url || currentPath === '';
+    }
+    return currentPath === url || currentPath.startsWith(url + '/');
+  };
+
   return (
     <div ref={ref} style={{ display: 'flex', flexDirection: 'column', flex: 1, height: '100%' }}>
       <div class='msm-header'>
@@ -132,16 +147,26 @@ export const SideMenuContent = ({
         {navItems &&
           navItems.map((item, index) => {
             const handleClick = (e: Event) => {
-              if (item.js) {
-                e.preventDefault();
-                item.js();
-              }
+              e.preventDefault();
+              try {
+                settingSliderHook?.close?.(e);
+              } catch {}
+              document.querySelectorAll('.slider-helper-box, .slider-helper-root').forEach((box) => {
+                box.remove();
+              });
               MobileSideMenuHelper.hide();
+              if (item.js) {
+                item.js();
+              } else if (item.url) {
+                initializePage(item.url);
+              }
             };
 
+            const active = isItemActive(item.url);
+
             return (
-              <a href={item.url || 'javascript:void(0)'} class='msm-item-link' onClick={handleClick}>
-                <div class='msm-item'>
+              <a href={item.url || 'javascript:void(0)'} class='msm-item-link' data-bypass onClick={handleClick}>
+                <div class={`msm-item ${active ? 'active' : ''}`}>
                   {item.icon && <i class={`ifc-icon ${item.icon}`}></i>}
                   {item.text}
                 </div>

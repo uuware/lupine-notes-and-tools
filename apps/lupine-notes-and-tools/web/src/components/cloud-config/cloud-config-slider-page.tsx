@@ -559,6 +559,7 @@ export const CloudConfigSliderPage = (props: { sliderFrameHook: SliderFrameHookP
     '.&-cascader-desc': {
       color: 'var(--secondary-color)',
       fontSize: '13px',
+      padding: '8px 16px 16px 16px',
     },
     '.cloud-config-input-group': {
       display: 'flex',
@@ -575,7 +576,7 @@ export const CloudConfigSliderPage = (props: { sliderFrameHook: SliderFrameHookP
       boxSizing: 'border-box',
     },
     '.cloud-config-github-padding': {
-      padding: '8px 0',
+      padding: '8px 16px 16px 16px',
     },
     '.&-btn-container': {
       marginTop: '16px',

@@ -1,0 +1,32 @@
+// the shell, the notes and the data layer; the other parts have their own files (pages/<part>/zh-CN.ts)
+export const zhCN = {
+  app: { name: 'Lupine 笔记' },
+  nav: { notes: '笔记', finance: '财务', diary: '日记', tools: '工具', mine: '我的', settings: '设置' },
+  menu: { dark: '深色模式', light: '浅色模式', footer: '基于 Lupine.js' },
+  notes: { empty: '还没有笔记', new: '新建笔记', edit: '编辑', untitled: '无标题', confirmDelete: '删除这条笔记吗？', deleted: '笔记已删除' },
+  edit: {
+    new: '新建笔记',
+    edit: '编辑笔记',
+    save: '保存',
+    title: '标题',
+    titlePlaceholder: '标题…',
+    color: '颜色标记',
+    content: '内容',
+    contentPlaceholder: '写点什么…',
+    needText: '请写点内容',
+    added: '笔记已添加',
+    saved: '已保存',
+  },
+  detail: { title: '详情', missing: '没有这条笔记' },
+  search: { placeholder: '搜索标题和内容…', none: '没有找到笔记', hint: '搜索笔记的标题和内容', history: '最近搜索', clearHistory: '清除记录' },
+  sync: {
+    loading: '正在读取…',
+    reading: '正在从 {name} 读取…',
+    failed: '无法从 {name} 读取',
+    retry: '重试',
+    useDevice: '改用本机',
+    writeFailed: '保存失败：{what}',
+  },
+  cloud: { device: '本机', notConfigured: '设置不完整' },
+  backup: { invalid: '这不是本应用的备份文件' },
+};

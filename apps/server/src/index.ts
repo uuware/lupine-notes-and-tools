@@ -4,60 +4,63 @@ import {
   CryptoUtils,
   HostToPathProps,
   appStart,
-  getDefaultDbConfig,
+  getAppDbConfig,
   loadEnv,
   setAccessControlAllowHost,
 } from 'lupine.api/server';
 import { ServerEnvKeys } from './server-env-keys';
 
 const initAndStartServer = async () => {
-  setAccessControlAllowHost(['localhost', '127.0.0.1']);
-
   const envFile = process.argv.find((i) => i.startsWith('--env='))?.substring(6) || '.env';
   // it can use "#!import file_name" to import another env file
   await loadEnv(envFile);
 
-  const dbConfig = { ...getDefaultDbConfig() };
   const serverRootPath = path.resolve(process.env[ServerEnvKeys.SERVER_ROOT_PATH]!);
   const apps = (process.env[ServerEnvKeys.APPS] || '').split(',');
   const webRootMap: HostToPathProps[] = [];
+  const accessControlAllowHosts = new Set(['localhost', '127.0.0.1']);
 
   const domainCerts: Record<string, { key: string; cert: string }> = {};
   for (const app of apps) {
-    const appHosts = process.env[`${ServerEnvKeys.DOMAINS}:${app}`] || '';
-    const dbFilename =
-      process.env[`${ServerEnvKeys.DB_FILENAME}:${app}`] || process.env[`${ServerEnvKeys.DB_FILENAME}`] || 'sqlite3.db';
+    const appHosts = (process.env[`${ServerEnvKeys.DOMAINS}:${app}`] || '')
+      .split(',')
+      .map((host) => host.trim().toLowerCase())
+      .filter(Boolean);
+    appHosts.forEach((host) => accessControlAllowHosts.add(host));
+
+    const appDbConfig = getAppDbConfig(app);
+
     webRootMap.push({
       appName: app,
-      hosts: appHosts ? appHosts.split(',') : [],
+      hosts: appHosts,
       // web, data, api folders should be created in building process
       webPath: path.join(serverRootPath, app + '_web'),
       dataPath: path.join(serverRootPath, app + '_data'),
       apiPath: path.join(serverRootPath, app + '_api'),
-      dbType: process.env[`${ServerEnvKeys.DB_TYPE}:${app}`] || process.env[`${ServerEnvKeys.DB_TYPE}`] || 'sqlite',
-      dbConfig: { ...dbConfig, filename: dbFilename },
+      dbConfig: appDbConfig,
     });
 
-    const appDomains = appHosts.split(',');
-    for (const domain of appDomains) {
+    for (const domain of appHosts) {
       domainCerts[domain] = {
         key: process.env[`${ServerEnvKeys.SSL_KEY_PATH}:${app}`] || '',
         cert: process.env[`${ServerEnvKeys.SSL_CRT_PATH}:${app}`] || '',
       };
     }
   }
+  setAccessControlAllowHost([...accessControlAllowHosts]);
 
   const bindIp = process.env[ServerEnvKeys.BIND_IP] || '::';
   // 0 to disable http/https server
-  const httpPort = Number.parseInt(process.env[ServerEnvKeys.HTTP_PORT] || '8080');
-  const httpsPort = Number.parseInt(process.env[ServerEnvKeys.HTTPS_PORT] || '8443');
+  const httpPort = Number.parseInt(process.env[ServerEnvKeys.HTTP_PORT] || '0');
+  const httpsPort = Number.parseInt(process.env[ServerEnvKeys.HTTPS_PORT] || '0');
   const sslKeyPath = process.env[ServerEnvKeys.SSL_KEY_PATH] || '';
   const sslCrtPath = process.env[ServerEnvKeys.SSL_CRT_PATH] || '';
 
+  const rawDevToken = process.env['DEV_TOKEN'] || '';
   // Can't use log until initApp is called (after AppStart.start)
   await appStart.start({
     debug: process.env[ServerEnvKeys.NODE_ENV] === 'development',
-    devToken: CryptoUtils.sha256(process.env['DEV_TOKEN'] || ''),
+    devToken: rawDevToken ? CryptoUtils.sha256(rawDevToken) : '',
     appEnvFile: envFile,
     apiConfig: {
       serverRoot: `${serverRootPath}`,

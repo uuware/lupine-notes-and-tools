@@ -1,0 +1,22 @@
+{
+  "name": "lupine-notes-and-tools-app",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Notes, a diary, finance and tools (days that matter, habits, to-dos, a focus timer), with the data on the device or in your own GitHub, Dropbox or Google Drive. One code base for iOS, Android, macOS, Windows and the web.",
+  "lupineNative": {
+    "name": "LupineNotes",
+    "id": "com.uuware.lupinenotesandtools",
+    "entry": {
+      "native": "src/index.native.tsx",
+      "test": "src/index.test.tsx",
+      "web": "src/index.web.tsx"
+    },
+    "title": "Lupine Notes",
+    "icon": "assets/icon.png",
+    "build": 2
+  },
+  "dependencies": {
+    "lupine.native.components": "^1.1.0",
+    "lupine.native.core": "^1.1.0"
+  }
+}

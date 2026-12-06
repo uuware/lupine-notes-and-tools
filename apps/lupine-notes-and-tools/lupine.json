@@ -1,5 +1,7 @@
 {
   "name": "lupine-notes-and-tools",
+  "nativeOut": "dist/native",
+  "nativeApp": "app",
   "webEntryPoints": [
     {
       "index": "web/src/index.tsx",
@@ -12,7 +14,6 @@
       "outdir": "/lupine-notes-and-tools"
     }
   ],
-  "apiEntryPoint": "api/src/index.ts",
   "copyFiles": [
     {
       "env": "all",
@@ -21,13 +22,13 @@
     },
     {
       "env": "all",
-      "from": "web/src/lupine-notes-and-tools/404.html",
-      "to": "web/lupine-notes-and-tools/404.html"
+      "from": "web/src/lupine-notes-and-tools/assets",
+      "to": "web/lupine-notes-and-tools/assets"
     },
     {
       "env": "all",
-      "from": "api/resources",
-      "to": "data/resources"
+      "from": "web/src/lupine-notes-and-tools/404.html",
+      "to": "web/lupine-notes-and-tools/404.html"
     }
   ]
 }

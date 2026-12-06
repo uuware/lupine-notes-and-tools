@@ -1,46 +1,14 @@
-// css order is important
-import './styles/global.css';
-import './styles/app.css';
+import { bindRouter, PageRouter, setDefaultPageTitle } from 'lupine.web';
+import { AppPage } from '../../app/src/index.web';
+// the primitives of the app in the page that the server renders
+import 'lupine.native.core/web/server';
 
-import {
-  bindRouter,
-  bindGlobalStyle,
-  debugWatch,
-  isFrontEnd,
-  PageRouter,
-  webEnv,
-  bindLang,
-  bindTheme,
-  setDefaultPageTitle,
-} from 'lupine.components';
-import { baseCss } from './styles/base-css';
-import { themes } from './styles/theme';
-import { AppResponsiveFrame } from './frames/app-responsive-frame';
-import { HomePage } from './pages/home-page';
-import { FinancePage } from './pages/finance-page';
-import { DiaryPage } from './pages/diary-page';
-import { MinePage } from './pages/mine-page';
-import { ToolsPage } from './pages/tools-page';
-import { StorageManager } from './services/cloud/storage-manager';
+// The page of the site is the app (app/), in the same bundle: the server renders the page of the address (search
+// engines see the text). keep: the app is made once and stays; when the address changes (its own pages, the back
+// button) it follows the address itself. Pages of the site itself go into pageRouter before it.
 
-bindLang('zh-cn', {});
-bindTheme('light', themes);
-bindGlobalStyle('comm-css', baseCss, false, true);
-setDefaultPageTitle('Lupine.js Note Starter');
-
-if (isFrontEnd() && webEnv('NODE_ENV', '') === 'development') {
-  debugWatch(webEnv('API_PORT', 0));
-}
-
-import { appListeners } from './services/app-listeners';
-appListeners();
+setDefaultPageTitle('Lupine Notes');
 
 const pageRouter = new PageRouter();
-pageRouter.setFramePage({ component: AppResponsiveFrame, placeholderClassname: 'user-page-placeholder' });
-pageRouter.use('/finance', FinancePage);
-pageRouter.use('/diary', DiaryPage);
-pageRouter.use('/mine', MinePage);
-pageRouter.use('/tools', ToolsPage);
-pageRouter.use('*', HomePage);
-
+pageRouter.use('*', AppPage, { keep: true });
 bindRouter(pageRouter);

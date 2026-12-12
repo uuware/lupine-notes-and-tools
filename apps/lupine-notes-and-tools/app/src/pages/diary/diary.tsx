@@ -43,7 +43,7 @@ const DiaryRow = (p: { entry: DiaryMeta }) => {
       <Swipeable
         testID={`diary-${entry.id}`} onPress={() => router.push(`/diary/${entry.id}`)}
         right={[
-          { label: tr('diary.edit', 'Edit'), icon: icons.edit, color: '#1677ff', onPress: () => router.push('/diary-edit', { id: entry.id }), testID: `diary-row-edit-${entry.id}` },
+          { label: tr('diary.edit', 'Edit'), icon: icons.pencil, color: '#1677ff', onPress: () => router.push('/diary-edit', { id: entry.id }), testID: `diary-row-edit-${entry.id}` },
           { label: tr('ln.delete', 'Delete'), icon: icons.trash, color: '#e5383b', onPress: () => void confirmDelete(entry), testID: `diary-row-delete-${entry.id}` },
         ]}
       >

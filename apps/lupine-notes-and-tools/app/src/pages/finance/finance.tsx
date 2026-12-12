@@ -61,7 +61,7 @@ const FinanceRow = (p: { f: FinanceMeta }) => {
         <Swipeable
           testID={`finance-${f.id}`} onPress={() => router.push(`/finance/${f.id}`)}
           right={[
-            { label: tr('finance.edit', 'Edit'), icon: icons.edit, color: '#1677ff', onPress: () => router.push('/finance-edit', { id: f.id }), testID: `finance-edit-${f.id}` },
+            { label: tr('finance.edit', 'Edit'), icon: icons.pencil, color: '#1677ff', onPress: () => router.push('/finance-edit', { id: f.id }), testID: `finance-edit-${f.id}` },
             { label: tr('ln.delete', 'Delete'), icon: icons.trash, color: '#e5383b', onPress: () => void confirmDelete(f), testID: `finance-delete-${f.id}` },
           ]}
         >
@@ -136,7 +136,7 @@ export const Finance = () => {
         fallback={
           <Show when={() => sync.status() === 'ready'}>
             <View testID='finance-empty' style={{ flex: 1, justifyContent: 'center' }}>
-              <EmptyView icon={icons.edit} title={tr('finance.empty', 'No records yet')} action={tr('finance.new', 'New record')} onAction={newRecord} />
+              <EmptyView icon={icons.pencil} title={tr('finance.empty', 'No records yet')} action={tr('finance.new', 'New record')} onAction={newRecord} />
             </View>
           </Show>
         }

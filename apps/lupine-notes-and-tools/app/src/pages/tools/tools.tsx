@@ -72,7 +72,7 @@ const ToolRow = (p: { item: ToolItem; handle: Child }) => {
           <Swipeable
             testID={`tool-${item.id}`} onPress={() => router.push(`/tool/${item.id}`)}
             right={[
-              { label: tr('tools.edit', 'Edit'), icon: icons.edit, color: '#1677ff', onPress: () => router.push('/tool-edit', { id: item.id }), testID: `tool-edit-${item.id}` },
+              { label: tr('tools.edit', 'Edit'), icon: icons.pencil, color: '#1677ff', onPress: () => router.push('/tool-edit', { id: item.id }), testID: `tool-edit-${item.id}` },
               { label: tr('ln.delete', 'Delete'), icon: icons.trash, color: '#e5383b', onPress: () => void confirmDelete(item), testID: `tool-delete-${item.id}` },
             ]}
           >

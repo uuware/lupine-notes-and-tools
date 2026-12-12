@@ -23,8 +23,8 @@ export const About = () => (
       <T kind='secondary' style={{ textAlign: 'center', lineHeight: 22, marginBottom: 16 }}>
         {tr('about.open', 'Open source, built with Lupine.js: one code base for all platforms.')}
       </T>
-      <Button title={tr('about.github', 'The app on GitHub')} kind='outline' icon={icons.external} onPress={() => void openURL(REPO)} testID='about-github' />
-      <Button title={tr('about.lupine', 'Lupine.js')} kind='ghost' icon={icons.external} onPress={() => void openURL('https://github.com/uuware/lupine.js')} testID='about-lupine' />
+      <Button title={tr('about.github', 'The app on GitHub')} kind='outline' icon={icons.externalLink} onPress={() => void openURL(REPO)} testID='about-github' />
+      <Button title={tr('about.lupine', 'Lupine.js')} kind='ghost' icon={icons.externalLink} onPress={() => void openURL('https://github.com/uuware/lupine.js')} testID='about-lupine' />
     </View>
   </Screen>
 );
@@ -41,7 +41,7 @@ export const Premium = () => (
       <T style={{ textAlign: 'center', lineHeight: 24, marginVertical: 16 }}>
         {tr('premium.text', 'Lupine Notes is free and open source. If you need a special function or a premium feature, open an issue on GitHub and tell us about it.')}
       </T>
-      <Button title={tr('premium.request', 'Request custom features')} kind='outline' icon={icons.external} onPress={() => void openURL(`${REPO}/issues/new`)} testID='premium-request' />
+      <Button title={tr('premium.request', 'Request custom features')} kind='outline' icon={icons.externalLink} onPress={() => void openURL(`${REPO}/issues/new`)} testID='premium-request' />
     </View>
   </Screen>
 );

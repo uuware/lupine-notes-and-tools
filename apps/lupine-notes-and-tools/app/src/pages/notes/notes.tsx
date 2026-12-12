@@ -27,7 +27,7 @@ const NoteRow = (p: { note: NoteMeta; handle: Child }) => {
         <Swipeable
           testID={`note-${note.id}`} onPress={() => router.push(`/note/${note.id}`)}
           right={[
-            { label: tr('notes.edit', 'Edit'), icon: icons.edit, color: '#1677ff', onPress: () => router.push('/note-edit', { id: note.id }), testID: `note-edit-${note.id}` },
+            { label: tr('notes.edit', 'Edit'), icon: icons.pencil, color: '#1677ff', onPress: () => router.push('/note-edit', { id: note.id }), testID: `note-edit-${note.id}` },
             { label: tr('ln.delete', 'Delete'), icon: icons.trash, color: '#e5383b', onPress: () => void confirmDelete(note), testID: `note-delete-${note.id}` },
           ]}
         >
@@ -59,7 +59,7 @@ export const Notes = () => (
       fallback={
         <Show when={() => sync.status() === 'ready'}>
           <View testID='notes-empty' style={{ flex: 1, justifyContent: 'center' }}>
-            <EmptyView icon={icons.edit} title={tr('notes.empty', 'No notes yet')} action={tr('notes.new', 'New note')} onAction={newNote} />
+            <EmptyView icon={icons.pencil} title={tr('notes.empty', 'No notes yet')} action={tr('notes.new', 'New note')} onAction={newNote} />
           </View>
         </Show>
       }

@@ -164,7 +164,7 @@ export const ToolDetail = (p: { id: string }) => {
       right={
         <Show when={item}>
           <View style={{ flexDirection: 'row' }}>
-            <IconButton name={icons.edit} color={col('headerText')} onPress={() => (pause(), router.push('/tool-edit', { id: p.id }))} testID='tool-detail-edit' />
+            <IconButton name={icons.pencil} color={col('headerText')} onPress={() => (pause(), router.push('/tool-edit', { id: p.id }))} testID='tool-detail-edit' />
             <IconButton name={icons.trash} color={col('error')} onPress={() => void remove()} testID='tool-detail-delete' />
           </View>
         </Show>

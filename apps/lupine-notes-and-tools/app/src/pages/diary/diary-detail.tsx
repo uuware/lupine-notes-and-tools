@@ -37,7 +37,7 @@ export const DiaryDetail = (p: { id: string }) => {
         <Show when={entry}>
           <View style={{ flexDirection: 'row' }}>
             <IconButton name={icons.share} color={col('headerText')} onPress={shareIt} testID='diary-detail-share' />
-            <IconButton name={icons.edit} color={col('headerText')} onPress={() => router.push('/diary-edit', { id: p.id })} testID='diary-detail-edit' />
+            <IconButton name={icons.pencil} color={col('headerText')} onPress={() => router.push('/diary-edit', { id: p.id })} testID='diary-detail-edit' />
             <IconButton name={icons.trash} color={col('error')} onPress={remove} testID='diary-detail-delete' />
           </View>
         </Show>

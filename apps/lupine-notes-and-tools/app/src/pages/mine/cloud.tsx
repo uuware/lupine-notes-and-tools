@@ -193,7 +193,7 @@ export const Cloud = () => {
           <>
             {p.id === 'dropbox' && f.key === 'refreshToken' && (
               <View style={{ gap: 10 }}>
-                <Button title={tr('cloud.getCode', 'Get a code')} icon={icons.external} size='small' style={{ alignSelf: 'flex-start' }} onPress={authorize} testID='cloud-dropbox-authorize' />
+                <Button title={tr('cloud.getCode', 'Get a code')} icon={icons.externalLink} size='small' style={{ alignSelf: 'flex-start' }} onPress={authorize} testID='cloud-dropbox-authorize' />
                 <TextField label={tr('cloud.code', 'Code from Dropbox')} value={code} onChangeText={setCode} keyboardType='email' testID='cloud-dropbox-code' />
                 <Button title={tr('cloud.getToken', 'Get the refresh token')} size='small' style={{ alignSelf: 'flex-start' }} onPress={() => void exchange()} testID='cloud-dropbox-exchange' />
               </View>
@@ -231,7 +231,7 @@ export const Cloud = () => {
 
         <Show when={() => sync.provider() !== 'local' && chosen() === sync.provider()}>
           <Section>
-            <Row label={() => t('cloud.reload', 'Read again from {place}', { place: placeName(sync.provider()) })} icon={icons.refresh} iconColor='#30b0c7' onPress={() => void Loading.during(reload())} testID='cloud-reload' />
+            <Row label={() => t('cloud.reload', 'Read again from {place}', { place: placeName(sync.provider()) })} icon={icons.refreshCw} iconColor='#30b0c7' onPress={() => void Loading.during(reload())} testID='cloud-reload' />
           </Section>
         </Show>
 
@@ -251,7 +251,7 @@ export const Cloud = () => {
           }}
           <Show when={result}>
             <View testID='cloud-result-box' style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 10, backgroundColor: () => col(result()?.ok ? 'successBg' : 'errorBg')() }}>
-              <Icon name={() => (result()?.ok ? icons.success : icons.error)} size={18} color={() => col(result()?.ok ? 'success' : 'error')()} />
+              <Icon name={() => (result()?.ok ? icons.circleCheck : icons.circleAlert)} size={18} color={() => col(result()?.ok ? 'success' : 'error')()} />
               <Text testID='cloud-result' numberOfLines={4} style={{ flex: 1, fontSize: 14, color: col('text') }}>{() => result()?.text || ''}</Text>
             </View>
           </Show>

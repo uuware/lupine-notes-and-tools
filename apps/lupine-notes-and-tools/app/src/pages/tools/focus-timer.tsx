@@ -120,7 +120,7 @@ export const FocusTimer = (p: { id: string; bindPause: (pause: () => void) => vo
           title={() => (state() === 'running' ? t('tools.pause', 'Pause') : state() === 'paused' ? t('tools.resume', 'Resume') : t('tools.start', 'Start'))}
           onPress={() => (state() === 'running' ? pause() : start())}
         />
-        <Button size='large' icon={icons.restart} title={tr('tools.reset', 'Reset')} onPress={reset} disabled={() => state() === 'ready'} testID='focus-reset' />
+        <Button size='large' icon={icons.rotateCcw} title={tr('tools.reset', 'Reset')} onPress={reset} disabled={() => state() === 'ready'} testID='focus-reset' />
       </View>
     </View>
   );

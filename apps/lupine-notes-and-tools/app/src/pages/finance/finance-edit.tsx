@@ -78,7 +78,7 @@ export const FinanceEdit = (p: { id?: string; date?: string }) => {
                       placeholder={tr('finance.amount', 'Amount')} testID={`finance-item-amount-${row.key}`}
                     />
                     <TextField containerStyle={{ flex: 3 }} value={row.remark[0]} onChangeText={row.remark[1]} maxLength={100} placeholder={tr('finance.remark', 'Remark')} testID={`finance-item-remark-${row.key}`} />
-                    <IconButton name={icons.close} size={20} color={col('textTertiary')} onPress={() => setRows(rows().filter((r) => r !== row))} testID={`finance-item-remove-${row.key}`} />
+                    <IconButton name={icons.x} size={20} color={col('textTertiary')} onPress={() => setRows(rows().filter((r) => r !== row))} testID={`finance-item-remove-${row.key}`} />
                   </View>
                 )}
               </For>

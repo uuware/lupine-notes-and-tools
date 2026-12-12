@@ -73,7 +73,7 @@ export const Mine = () => (
       <Section>
         <Row label={tr('nav.settings', 'Settings')} icon={icons.settings} iconColor='#8e8e93' onPress={() => router.push('/settings')} testID='mine-settings' />
         <Row label={tr('mine.about', 'About')} icon={icons.info} iconColor='#5e5ce6' onPress={() => router.push('/about')} testID='mine-about' />
-        <Row label={tr('mine.feedback', 'Feedback')} icon={icons.chat} iconColor='#30b0c7' onPress={() => void openURL(`${REPO}/issues`)} testID='mine-feedback' />
+        <Row label={tr('mine.feedback', 'Feedback')} icon={icons.messageCircle} iconColor='#30b0c7' onPress={() => void openURL(`${REPO}/issues`)} testID='mine-feedback' />
       </Section>
     </View>
   </Screen>

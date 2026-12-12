@@ -11,7 +11,7 @@ export const SyncBar = () => (
     <Show when={() => sync.status() === 'loading' && sync.provider() !== 'local'}>
       <View testID='sync-loading' style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 8, backgroundColor: col('primaryBg') }}>
         <Spin>
-          <Icon name={icons.refresh} size={16} color={col('primary')} />
+          <Icon name={icons.refreshCw} size={16} color={col('primary')} />
         </Spin>
         <Text style={{ fontSize: 13, color: col('primary') }}>{() => t('sync.reading', 'Reading from {name}…', { name: name(sync.provider()) })}</Text>
       </View>

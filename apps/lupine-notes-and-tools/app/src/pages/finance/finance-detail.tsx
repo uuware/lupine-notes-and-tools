@@ -49,7 +49,7 @@ export const FinanceDetail = (p: { id: string }) => {
         <Show when={record}>
           <View style={{ flexDirection: 'row' }}>
             <IconButton name={icons.share} color={col('headerText')} onPress={() => void share({ title: record()!.title, text: asText(record()!) })} testID='finance-detail-share' />
-            <IconButton name={icons.edit} color={col('headerText')} onPress={() => router.push('/finance-edit', { id: p.id })} testID='finance-detail-edit' />
+            <IconButton name={icons.pencil} color={col('headerText')} onPress={() => router.push('/finance-edit', { id: p.id })} testID='finance-detail-edit' />
             <IconButton name={icons.trash} color={col('error')} onPress={remove} testID='finance-detail-delete' />
           </View>
         </Show>

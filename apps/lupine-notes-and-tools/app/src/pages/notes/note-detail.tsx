@@ -33,7 +33,7 @@ export const NoteDetail = (p: { id: string }) => {
         <Show when={note}>
           <View style={{ flexDirection: 'row' }}>
             <IconButton name={icons.share} color={col('headerText')} onPress={() => void share({ title: note()!.title, text: `${note()!.title}\n\n${text(note()!)}` })} testID='detail-share' />
-            <IconButton name={icons.edit} color={col('headerText')} onPress={() => router.push('/note-edit', { id: p.id })} testID='detail-edit' />
+            <IconButton name={icons.pencil} color={col('headerText')} onPress={() => router.push('/note-edit', { id: p.id })} testID='detail-edit' />
             <IconButton name={icons.trash} color={col('error')} onPress={remove} testID='detail-delete' />
           </View>
         </Show>
